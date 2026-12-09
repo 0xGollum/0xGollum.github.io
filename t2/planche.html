@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion T2 — maquettes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans','Segoe UI',system-ui,sans-serif;background:#eef1f5;color:#1c2430}
+h1{font-size:20px;margin:16px}
+h2{font-size:15px;margin:0 0 8px;color:#55627a;text-transform:uppercase;letter-spacing:.05em}
+.wrap{display:flex;flex-wrap:wrap;gap:24px;padding:0 16px 32px;align-items:flex-start}
+.col{display:flex;flex-direction:column}
+.phone{width:310px;background:#f5f7fb;border:10px solid #1c2430;border-radius:28px;padding:12px 12px 26px;height:min(660px,calc(100vh - 110px));overflow-y:auto;display:flex;flex-direction:column}
+.phone h3{margin:0 0 6px;font-size:20px;color:#27509b;display:inline-block;align-self:flex-start;border-bottom:2px solid #fce500;padding-bottom:2px}
+.scr{display:none}.scr.on{display:flex;flex-direction:column;flex:1;min-height:0}
+.lieu{background:#eaf1fb;color:#27509b;border-radius:8px;padding:5px 8px;font-size:13px;margin:4px 0}
+label{display:block;font-size:13px;margin:9px 0 3px;color:#55627a}
+.in{border:1px solid #d4e7fa;border-radius:12px;padding:10px;font-size:14px;background:#fff;min-height:38px;box-shadow:0 1px 3px rgba(39,80,155,.08)}
+input.in,textarea.in{width:100%;font-family:inherit;font-size:15px;color:#1c2430;outline:none}
+input.in::placeholder,textarea.in::placeholder{color:#9aa5b8}
+input.in:focus,textarea.in:focus{border-color:#27509b}
+textarea.ta{resize:none}
+.ta{min-height:50px;max-height:90px;flex:1}
+#s1 .btn:last-child,#s3 .btn:last-child{margin-top:auto}
+.btn{display:block;text-align:center;border-radius:14px;padding:12px;font-weight:600;margin-top:8px;box-shadow:0 3px 8px rgba(39,80,155,.25);background:#27509b;color:#fff;cursor:pointer;user-select:none}
+.btn.vert{background:#1a8a4a}.btn.rouge{background:#c62828}.btn.orange{background:#27509b}.btn.gris{background:#fff;color:#27509b;border:1px dashed #27509b;box-shadow:none}.btn.violet{background:#27509b;color:#fff}
+.btn.grand{padding:22px 14px;font-size:17px}
+.carte,.btn.carte.orange,.btn.carte.violet{flex:1;display:flex;flex-direction:row;align-items:center;text-align:left;gap:14px;font-size:17px;margin-top:10px;border-radius:18px;background:#fff;color:#27509b;border:1px solid #d4e7fa;box-shadow:0 4px 12px rgba(39,80,155,.14);padding:14px}
+.carte .ico{display:flex;align-items:center;justify-content:center;flex:none;width:56px;height:56px;border-radius:50%;background:#eaf1fb;font-size:28px}
+.carte .txt{flex:1}.carte small{display:block;font-weight:400;font-size:12px;color:#55627a;margin-top:2px}
+.carte .chev{font-size:22px;color:#27509b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:-12px -12px 10px;padding:9px 14px;background:#27509b;color:#fff;font-size:14px;letter-spacing:.03em;border-bottom:3px solid #fce500;flex:none}.sceau{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fce500;color:#27509b;font-weight:800;font-size:11px}
+.banner{margin:-12px -12px 6px;padding:18px 16px 14px;background:linear-gradient(135deg,#27509b,#3a61a6);color:#fff;border-radius:0 0 22px 22px}
+.banner h3{color:#fff;border:0;margin:0;font-size:21px;display:block}.banner span{display:block;font-size:13px;opacity:.9;margin-top:3px}
+.banner i{display:block;width:34px;height:4px;border-radius:2px;background:#fce500;margin-top:8px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.chips span{display:block;text-align:center;border:1px solid #27509b;color:#27509b;background:#fff;border-radius:12px;padding:11px 6px;font-size:14px;cursor:pointer}
+.chips span.on{background:#27509b;color:#fff}
+.retour{font-size:13px;color:#55627a;cursor:pointer;margin-bottom:6px}
+.ok{text-align:center;padding-top:60px}.ok .big{font-size:56px;}
+.tg{background:#dff3ff;border-radius:12px;padding:10px 12px;font-size:14px;max-width:310px;margin-top:10px;min-height:44px}
+.desk{flex:1;min-width:560px;max-width:900px;background:#fff;border-radius:18px;border:1px solid #d4e7fa;box-shadow:0 6px 18px rgba(39,80,155,.12);overflow:hidden}
+.bar{display:flex;background:#27509b}
+.bar button{flex:1;padding:12px;border:0;background:none;color:#d4e7fa;font-size:15px;cursor:pointer}
+.bar button.on{background:#fff;color:#27509b;font-weight:600;box-shadow:inset 0 -3px 0 #fce500}
+.pan{display:none;padding:14px}.pan.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:#27509b;font-weight:600;border-bottom:2px solid #27509b;padding:6px}
+td{padding:9px 6px;border-bottom:1px solid #eef1f5;vertical-align:top}
+.tag{border-radius:12px;padding:2px 9px;font-size:12px;font-weight:600}
+.new{background:#ffe2e2;color:#b42318}.cours{background:#fff0d6;color:#a35a00}.fait{background:#d9f5e3;color:#16703a}
+.note{font-size:12px;color:#7a869c;margin-top:10px}
+.sum{display:flex;gap:10px;margin-bottom:10px}.sum div{flex:1;background:#eaf1fb;color:#27509b;border-radius:8px;padding:8px;font-size:13px}.sum b{display:block;font-size:20px}
+
+/* ---- Ombres douces (04/12) : rien ne change de forme ---- */
+.btn{box-shadow:0 4px 10px rgba(39,80,155,.30)}
+.btn.vert{box-shadow:0 4px 10px rgba(26,138,74,.30)}
+.btn.rouge{box-shadow:0 4px 10px rgba(198,40,40,.30)}
+.btn.carte,.btn.carte.orange,.btn.carte.violet{box-shadow:0 4px 12px rgba(39,80,155,.18)}
+.chips span{box-shadow:0 2px 5px rgba(39,80,155,.15)}
+.chips span.on{box-shadow:0 4px 10px rgba(39,80,155,.35)}
+.in{box-shadow:inset 0 1px 3px rgba(39,80,155,.10)}
+input.in:focus,textarea.in:focus{box-shadow:0 0 0 3px rgba(252,229,0,.5)}
+
+/* ---- Ombres décalées bas-droite ---- */
+.btn{box-shadow:4px 5px 0 rgba(39,80,155,.28)}
+.btn.vert{box-shadow:4px 5px 0 rgba(26,138,74,.28)}
+.btn.rouge{box-shadow:4px 5px 0 rgba(198,40,40,.28)}
+.btn.carte,.btn.carte.orange,.btn.carte.violet{box-shadow:4px 5px 0 rgba(39,80,155,.16)}
+.chips span{box-shadow:3px 3px 0 rgba(39,80,155,.15)}
+.chips span.on{box-shadow:3px 4px 0 rgba(39,80,155,.35)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 2px 0 rgba(39,80,155,.28)}
+
+/* ---- Ombres décalées bas-droite, FLOUES ---- */
+.btn{box-shadow:4px 6px 12px rgba(39,80,155,.32)}
+.btn.vert{box-shadow:4px 6px 12px rgba(26,138,74,.32)}
+.btn.rouge{box-shadow:4px 6px 12px rgba(198,40,40,.32)}
+.btn.carte,.btn.carte.orange,.btn.carte.violet{box-shadow:4px 6px 14px rgba(39,80,155,.20)}
+.chips span{box-shadow:3px 4px 8px rgba(39,80,155,.18)}
+.chips span.on{box-shadow:3px 5px 10px rgba(39,80,155,.38)}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 2px 5px rgba(39,80,155,.3)}
+
+/* ---- Ombres visibles : fond un peu plus soutenu + ombre plus marquée ---- */
+.phone{background:#e3ebf7}
+.btn{box-shadow:5px 8px 14px rgba(20,45,100,.45)}
+.btn.vert{box-shadow:5px 8px 14px rgba(10,80,40,.45)}
+.btn.rouge{box-shadow:5px 8px 14px rgba(130,20,20,.45)}
+.btn.carte,.btn.carte.orange,.btn.carte.violet{box-shadow:5px 8px 16px rgba(20,45,100,.32)}
+.chips span{box-shadow:3px 5px 9px rgba(20,45,100,.28)}
+.chips span.on{box-shadow:3px 6px 11px rgba(20,45,100,.5)}
+.in{background:#fff}
+
+/* ---- Fond blanc + ombres grises neutres : contraste net entre ombre et fond ---- */
+.phone{background:#fff}
+.btn{box-shadow:4px 7px 12px rgba(0,0,0,.30)}
+.btn.vert,.btn.rouge{box-shadow:4px 7px 12px rgba(0,0,0,.30)}
+.btn.carte,.btn.carte.orange,.btn.carte.violet{background:#fff;border:1px solid #e3e8f0;box-shadow:4px 7px 14px rgba(0,0,0,.22)}
+.chips span{box-shadow:3px 5px 8px rgba(0,0,0,.22)}
+.chips span.on{box-shadow:3px 6px 10px rgba(0,0,0,.35)}
+.in{background:#fff;border:1px solid #cfd8e6;box-shadow:inset 1px 2px 4px rgba(0,0,0,.10)}
+
+/* ---- Ombres décalées franchement à droite, plus sombres ---- */
+.btn,.btn.vert,.btn.rouge{box-shadow:9px 5px 12px rgba(0,0,0,.42)}
+.btn.carte,.btn.carte.orange,.btn.carte.violet{box-shadow:9px 5px 13px rgba(0,0,0,.33)}
+.chips span{box-shadow:6px 4px 8px rgba(0,0,0,.33)}
+.chips span.on{box-shadow:6px 4px 9px rgba(0,0,0,.48)}
+.btn:active{transform:translate(4px,2px);box-shadow:4px 3px 6px rgba(0,0,0,.4)}
+
+/* ---- Espacement : tout respire, ombres comprises ---- */
+.scr .in,.scr input.in,.scr textarea.in{margin-top:12px}
+.scr .chips{margin:18px 0 8px}
+.scr textarea.ta{margin-top:16px}
+.scr .note{margin-top:12px!important;margin-bottom:10px}
+.scr .btn{margin-top:20px;margin-right:10px}
+.scr .btn[style*="margin-top:auto"]{margin-top:auto}
+.scr>div[style*="margin-top:auto"]{margin-right:10px}
+.scr>div[style*="margin-top:auto"] .btn{margin-right:0}
+.chips{padding-right:8px}
+
+/* ---- Bouton retour : même style que les choix ---- */
+.retour{display:inline-flex;align-items:center;align-self:flex-start;background:#fff;color:#27509b!important;font-weight:700;font-size:15px;padding:9px 16px;border:1px solid #27509b;border-radius:12px;margin:0 0 12px;box-shadow:6px 4px 8px rgba(0,0,0,.28);cursor:pointer}
+.retour:active{transform:translate(2px,2px);box-shadow:2px 2px 4px rgba(0,0,0,.3)}
+
+/* ---- QR code de l'étage ---- */
+.qrbox{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #27509b;border-radius:14px;padding:14px 18px;margin:0 0 18px;max-width:520px;box-shadow:6px 4px 8px rgba(0,0,0,.18)}
+.qrbox img{width:150px;height:150px;image-rendering:pixelated;flex:none}
+.qrbox .qrt{color:#27509b;font-weight:700;font-size:17px;line-height:1.35}
+.qrbox .qrt small{display:block;font-weight:400;color:#555;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>Gestion T2 — maquettes (exemples inventés, rien de réel)</h1>
+<div class="wrap">
+
+<div class="col">
+<h2>1 · Le téléphone, juste après le scan du QR</h2>
+<div class="phone">
+<div class="top"><b>Bâtiment T2</b></div>
+<div class="scr on" id="s0">
+<h3>Bienvenue</h3>
+<div class="lieu">📍 Étage 2</div>
+<label>Vous êtes…</label>
+<div class="btn carte" onclick="go('s1','📨 Telegram : (rien encore)')"><span class="ico">🧑‍💼</span><span class="txt">Je travaille ici<small>Une demande pour le bâtiment</small></span><span class="chev">›</span></div>
+<div class="btn carte orange" onclick="go('s2','📨 Telegram : (rien encore)')"><span class="ico">🔧</span><span class="txt">Intervenant extérieur<small>Signaler mon intervention</small></span><span class="chev">›</span></div>
+<div class="btn carte violet" onclick="go('s3','📨 Telegram : (rien encore)')"><span class="ico">🙋</span><span class="txt">Visiteur<small>Besoin d'aide ou de renseignements</small></span><span class="chev">›</span></div>
+</div>
+
+<div class="scr" id="s1">
+<div class="retour" onclick="go('s0')">‹ Retour</div>
+<h3>Votre demande</h3>
+<div class="lieu">📍 Étage 2</div>
+<div style="display:flex;gap:6px;margin-top:6px"><input class="in" placeholder="Nom"><input class="in" placeholder="Prénom"></div>
+<div class="in" style="margin-top:6px;display:flex;align-items:center;padding:0 10px"><b style="color:#27509b;font-size:16px">F</b><input style="flex:1;border:0;background:none;box-shadow:none;margin-left:6px;padding:10px 0;font-family:inherit;font-size:15px;outline:none;min-width:0" placeholder="Identifiant Michelin (6 chiffres)" inputmode="numeric" maxlength="6"></div>
+<div class="chips"><span class="on" onclick="chip(this)">Fournitures</span><span onclick="chip(this)">Réparation</span><span onclick="chip(this)">Renseignement</span><span onclick="chip(this)">Autre</span></div>
+<textarea class="in ta" placeholder="Votre message…" maxlength="300"></textarea>
+<div class="note" style="margin:6px 2px 0;display:flex;justify-content:space-between"><label class="photo" style="color:#27509b;font-weight:600;cursor:pointer;margin:0;font-size:inherit"><input type="file" accept="image/*" style="display:none" onchange="this.nextElementSibling.textContent=this.files.length?' ✅ Photo ajoutée':' Ajouter une photo'"><span>📷 Ajouter une photo</span></label><span>0 / 300</span></div>
+<div class="btn" style="margin-top:auto" onclick="go('s4','📨 Telegram : Nouvelle demande — Étage 2, (nom, prénom) : (sa demande)')">Envoyer</div>
+</div>
+
+<div class="scr" id="s2">
+<div class="retour" onclick="go('s0')">‹ Retour</div>
+<h3>Intervention</h3>
+<div class="lieu">📍 Étage 2</div>
+<input class="in" style="margin-top:6px" placeholder="Société">
+<textarea class="in ta" style="margin-top:8px" placeholder="Votre message…" maxlength="300"></textarea>
+<div class="note" style="margin:6px 2px 0;display:flex;justify-content:space-between"><label class="photo" style="color:#27509b;font-weight:600;cursor:pointer;margin:0;font-size:inherit"><input type="file" accept="image/*" style="display:none" onchange="this.nextElementSibling.textContent=this.files.length?' ✅ Photo ajoutée':' Ajouter une photo'"><span>📷 Ajouter une photo</span></label><span>0 / 300</span></div>
+<div style="margin-top:auto">
+<div class="btn vert" onclick="go('s4','📨 Telegram : (société) — intervention terminée, étage 2 : (son message)')">✅ Intervention terminée</div>
+<div class="btn rouge" onclick="go('s4','📨 Telegram : (société) — intervention non terminée, étage 2 : (son message)')">⛔ Intervention non terminée</div>
+</div>
+</div>
+
+<div class="scr" id="s3">
+<div class="retour" onclick="go('s0')">‹ Retour</div>
+<h3>Besoin d'aide ?</h3>
+<div class="lieu">📍 Étage 2</div>
+<input class="in" style="margin-top:6px" placeholder="Nom, prénom">
+<textarea class="in ta" style="margin-top:8px" placeholder="Votre message…" maxlength="300"></textarea>
+<div class="btn" style="margin-top:auto" onclick="go('s4','📨 Telegram : Visiteur (nom, prénom), étage 2 : (son message)')">Envoyer</div>
+</div>
+
+<div class="scr" id="s4">
+<div class="ok"><div class="big">✅</div><h3>C'est envoyé, merci !</h3>
+<div class="btn gris" onclick="go('s0','📨 Telegram : (rien encore)')">Retour à l'accueil</div></div>
+</div>
+
+</div>
+<div class="tg" id="tg">📨 Telegram : (rien encore)</div>
+</div>
+
+<div class="colr" style="flex:1;min-width:0">
+<div class="desk">
+<div style="padding:12px 14px 0"><h2 style="margin:0">2 · Ton interface perso (ordinateur ou téléphone)</h2></div>
+<div class="bar" style="margin-top:10px">
+<button class="on" data-p="p1">Demandes (3)</button><button data-p="p2">Bâtiment</button><button data-p="p3">Matériel</button>
+</div>
+
+<div id="p1" class="pan on">
+<div class="sum"><div><b>2</b>nouvelles</div><div><b>1</b>en cours</div><div><b>14</b>faites ce mois</div></div>
+<table><tr><th>Heure</th><th>Qui</th><th>Lieu</th><th>Demande</th><th>Statut</th></tr>
+<tr><td>09:42</td><td>Claire Martin</td><td>Étage 2</td><td>Stylos et post-it, bureau 214</td><td><span class="tag new">nouvelle</span></td></tr>
+<tr><td>09:10</td><td>Paul Durand</td><td>Hall</td><td>Ampoule grillée à l'accueil</td><td><span class="tag new">nouvelle</span></td></tr>
+<tr><td>Hier</td><td>Sana Ben</td><td>Salle Rhône</td><td>Vidéoprojecteur ne s'allume pas</td><td><span class="tag cours">en cours</span></td></tr></table>
+<div class="note">Les plus récentes en haut. Tu touches une ligne : en cours → faite, + un petit mot. Les faites vont dans « Faites » (consultable). Les visiteurs et intervenants apparaissent aussi, avec leur photo.</div>
+</div>
+
+<div id="p2" class="pan">
+<table><tr><th>Intervention</th><th>Qui</th><th>Date</th><th>Facture</th><th>Montant</th><th>Payé</th></tr>
+<tr><td>Machine à café (entretien)</td><td>Café Service SARL</td><td>04/12</td><td>📎 F-2210</td><td>120 €</td><td>☐</td></tr>
+<tr><td>Fuite d'eau, sanitaires E1</td><td>Plomberie Lyon</td><td>02/12</td><td>📎 F-0388</td><td>340 €</td><td>☑</td></tr>
+<tr><td>Contrôle extincteurs</td><td>Sécurité Plus</td><td>chaque année · 15/01</td><td>—</td><td>—</td><td>☐</td></tr></table>
+<div class="note">Rappels annuels (contrôles, extincteurs...) : tu es prévenu avant la date.</div>
+</div>
+
+<div id="p3" class="pan">
+<table><tr><th>Matériel</th><th>En stock</th><th>Seuil</th><th>État / commande</th></tr>
+<tr><td>Stylos bleus</td><td>12</td><td>20</td><td><span class="tag new">à recommander</span></td></tr>
+<tr><td>Post-it</td><td>40</td><td>15</td><td><span class="tag fait">ok</span></td></tr>
+<tr><td>Extincteur hall (n° E-07)</td><td>1</td><td>1</td><td>vérifié le 15/01 · prochain 15/01</td></tr>
+<tr><td>Vidéoprojecteur salle Rhône</td><td>1</td><td>1</td><td><span class="tag cours">en panne</span></td></tr></table>
+<div class="note">Inventaire de ce que tu fournis + l'état des équipements que tu contrôles.</div>
+</div>
+</div>
+<div style="height:18px"></div>
+<div class="qrbox"><img alt="QR code étage 2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACo0lEQVR4nO2bzW3cMBCFvwkF+CgBLmBLkTpISUZKcgdSKS4ggHg0QOHlQFK76yR2DGjlFTJzEMDld3gAwZ83M2viMzF9+xQOzjvvvPPOO+/833gr0ZA/A0seQqxzw456nN+Y7yVJM9AroZEgYDEgSJJ0zd9aj/Mb87Hu0Cnv1cXoZ7ABKDt5Vz3Ob8M3b8YiPiYgyKYuJIj76nH+trxZt5gN0Yx+XuzL9Ti/Dd9KGgGNrQRtyr8BICntrcf5TfnJzMw6sKeXBogPgnh+SZtd87fW4/xGfL5/z0lKEUHT6dXI7+f2OoF5b/qd/yCy+enPJzBB5biuH/qZYqHGe9Pv/AeR3e0IdQXbVC9h6tXbzyt3b/qdfz/y+Wy9wIgd0ObURgOEZP3zoyCGur3vTb/z/8LrRwdMp0R1RaE+oikTNuyox/mt+HL/0ibo55CTlBrbVDKVms9XtJ/PR+U1xgb9OCVsaKXsjyZ7yJew+6Oj8za0abW+ZjW/8Wo2tAlpDl5fOCZ/kX8WJKBNjfXz0giQETusf95Nj/Pb8sX35NLgev9qDqvrLXbJ/dEh+eKPaFMD7auVIaHMT90s61+sprjuTb/zH0Qt3oe1vrA+nev7OVca/P18RH5d35KryvkrzaEeyLmwFPx8PiZ/sb4laqXwIr+xcr6+x+S1BrCYPeWXVsin8rkSfK/6nX+fP/dPQmzI+3fqFoPY/IG/tR7nN+av+yfJpd/YUBOXe+txfmN+7Z8kNjB1QfY0kxs7mLrd9Ti/Df+2f5LplBrrldNZjabvPxtBTmftoMf52/LSy4M0RjMme5ANgA25E+sr9Di/DX/lisw6StdG+SeD1xcOyl/73zXrfOGPSqes+99D8r/3T+ZBriShi627ix7nnXfeeeed/x/4Xz77q14IhlgnAAAAAElFTkSuQmCC"><div class="qrt">Besoin d'aide ?<br>Besoin d'un renseignement ?<br>Bâtiment T2<small>QR code de l'étage 2 (test, adresse locale temporaire)</small></div></div>
+</div>
+
+</div>
+<script>
+function go(id,tg){document.querySelectorAll('.scr').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');if(tg)document.getElementById('tg').textContent=tg;}
+function chip(el){el.parentNode.querySelectorAll('span').forEach(x=>x.classList.remove('on'));el.classList.add('on');}
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.bar button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pan').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');
+});
+</script>
+</body>
+</html>
