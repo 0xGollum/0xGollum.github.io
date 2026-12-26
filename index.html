@@ -3,34 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0xGollum — Android apps</title>
-<meta name="description" content="Small, useful Android apps by 0xGollum.">
+<title>0xGollum: apps for iPhone and Android</title>
+<meta name="description" content="Free apps and games by 0xGollum, for iPhone and Android.">
+<meta property="og:title" content="0xGollum: apps for iPhone and Android">
+<meta property="og:description" content="Free apps and games by 0xGollum, for iPhone and Android.">
+<meta property="og:image" content="https://0xgollum.github.io/img/gollum.jpg">
+<link rel="icon" href="img/gollum.jpg">
 <style>
-  body{margin:0;background:#0e0d08;color:#e8e8e8;font-family:system-ui,Segoe UI,Roboto,sans-serif;line-height:1.6}
-  main{max-width:640px;margin:0 auto;padding:48px 20px}
-  h1{color:#ffcc00;margin:0 0 4px}
-  h2{color:#ffcc00;margin-top:40px}
-  a{color:#ffcc00}
-  .card{background:#1a190f;border-radius:14px;padding:20px;margin-top:16px}
-  .btn{display:inline-block;margin-top:10px;padding:10px 18px;border:1px solid #ffcc00;border-radius:10px;text-decoration:none}
-  small{color:#999}
+  *{box-sizing:border-box}
+  body{margin:0;background:#1a0602;color:#f4e9d8;font-family:system-ui,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  header{text-align:center;padding:44px 20px 36px;background:linear-gradient(rgba(26,6,2,.25),#1a0602),url(img/cave.jpg) center/cover}
+  header img{border-radius:50%;border:3px solid #f2c230}
+  h1{color:#f2c230;margin:12px 0 0;font-size:34px}
+  header p{margin:4px 0 0}
+  main{max-width:640px;margin:0 auto;padding:8px 16px 40px}
+  .card{display:flex;gap:18px;align-items:center;background:#4a1207;border-radius:18px;padding:18px;margin-top:16px}
+  .card img{border-radius:18px;flex:none}
+  h2{margin:0;color:#f2c230;font-size:22px}
+  .card p{margin:2px 0 12px}
+  .btn{display:inline-block;margin:0 10px 6px 0;padding:9px 20px;background:#f2c230;color:#1a0602;font-weight:700;border-radius:999px;text-decoration:none}
+  footer{text-align:center;font-size:14px;color:#c9ab8f;padding:0 16px 40px}
+  footer a{color:#f2c230}
 </style>
 </head>
 <body>
-<main>
+<header>
+  <img src="img/gollum.jpg" alt="0xGollum" width="130" height="130">
   <h1>0xGollum</h1>
-  <p>Independent developer. Small, useful Android apps.</p>
-
-  <h2>Apps</h2>
-  <div class="card">
-    <strong>X Light</strong> — a one-tap flashlight with 500+ icon themes to unlock, a home-screen widget and 11 languages. Free.<br>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.oxgollum.xlight">Get it on Google Play</a>
+  <p>Free apps, made in a cave.</p>
+</header>
+<main>
+  <div class="card" id="bottle-buddies">
+    <img src="img/bottle-buddies.png" alt="Bottle Buddies icon" width="84" height="84">
+    <div><h2>Bottle Buddies</h2><p>Pour the colours, sort the bottles, make them smile.</p><a class="btn" href="https://apps.apple.com/app/id6834883010">iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.oxgollum.bottle_buddies">Android</a></div>
   </div>
-
-  <h2>Contact</h2>
-  <p><a href="mailto:0xgollum@gmail.com">0xgollum@gmail.com</a></p>
-
-  <p><small>X Light shows ads served by Google AdMob. No personal data is collected by the developer.</small></p>
+  <div class="card" id="hodl-king">
+    <img src="img/hodl-king.png" alt="HODL King icon" width="84" height="84">
+    <div><h2>HODL King</h2><p>Hold the button. Breathe. Don't let go.</p><a class="btn" href="https://apps.apple.com/app/id6849638276">iPhone</a></div>
+  </div>
+  <div class="card" id="ike">
+    <img src="img/ike.png" alt="Ike icon" width="84" height="84">
+    <div><h2>Ike</h2><p>Your to-do list in four boxes: what matters, what can wait.</p><a class="btn" href="https://apps.apple.com/app/id6834740790">iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.oxgollum.ike">Android</a></div>
+  </div>
+  <div class="card" id="xlight">
+    <img src="img/xlight.png" alt="X Light icon" width="84" height="84">
+    <div><h2>X Light</h2><p>A one-tap flashlight with themes to unlock.</p><a class="btn" href="https://apps.apple.com/app/id6834740446">iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.oxgollum.xlight">Android</a></div>
+  </div>
 </main>
+<footer>
+  <p><a href="https://linktr.ee/0xGollum">All my links</a> · <a href="mailto:0xgollum@gmail.com">0xgollum@gmail.com</a></p>
+  <p>The apps show ads served by Google AdMob and other ad networks. Privacy: <a href="hodl-king/privacy.html">HODL King</a> · <a href="ike/privacy.html">Ike</a> · <a href="xlight/privacy.html">X Light</a></p>
+</footer>
 </body>
 </html>
