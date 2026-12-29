@@ -1,3 +1,4 @@
 google.com, pub-1507487295528109, DIRECT, f08c47fec0942fa0
 vungle.com, 6b11aa74773d8c98a711d555, DIRECT, c107d686becd2d77
 liftoff.ai, 6b11aa74773d8c98a711d555, DIRECT, c107d686becd2d77
+facebook.com, 981601234891121, RESELLER, c3e20eee3f780d68
